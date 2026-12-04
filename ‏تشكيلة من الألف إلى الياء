@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>تشكيل من الألف للياء - كرة الأساطير (2026/2027)</title>
+<style>
+  :root {
+    --bg-dark: #060b19;
+    --bg-card: #0f172a;
+    --bg-panel: #132242;
+    --accent-blue: #2563eb;
+    --accent-cyan: #06b6d4;
+    --accent-gold: #f59e0b;
+    --accent-purple: #a855f7;
+    --accent-diamond: #38bdf8;
+    --accent-silver: #cbd5e1;
+    --accent-bronze: #b45309;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.2);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    background: radial-gradient(circle at top, #0d1d3d 0%, var(--bg-dark) 75%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  header {
+    background: rgba(8, 15, 33, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand-title { font-size: 18px; font-weight: 800; color: #fff; }
+  .yt-link {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .economy-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pill {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .profile-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .profile-box input {
+    background: #091326;
+    border: 1px solid #3b82f6;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    width: 150px;
+  }
+  button {
+    background: var(--accent-blue);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  button:hover { opacity: 0.92; transform: translateY(-1px); }
+  button.secondary { background: #1e293b; border: 1px solid var(--border); }
+  button.gold { background: linear-gradient(135deg, #d97706, #f59e0b); color: #090d16; }
+  button.success { background: linear-gradient(135deg, #059669, #10b981); }
+
+  nav.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 12px 18px;
+    overflow-x: auto;
+    background: rgba(15, 23, 42, 0.65);
+    border-bottom: 1px solid var(--border);
+  }
+  nav.tabs button.active {
+    background: linear-gradient(135deg, #1d4ed8, #06b6d4);
+    box-shadow: 0 0 14px rgba(37, 99, 235, 0.45);
+  }
+
+  .container { max-width: 1280px; margin: 18px auto; padding: 0 16px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    background: var(--bg-card);
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .pitch-2d {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+    background: repeating-linear-gradient(
+      to bottom,
+      #14532d 0px,
+      #14532d 60px,
+      #166534 60px,
+      #166534 120px
+    );
+    border: 3px solid rgba(255, 255, 255, 0.7);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .pitch-lines {
+    position: absolute;
+    inset: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+  .pitch-center-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 110px;
+    height: 110px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .pitch-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .player-card {
+    width: 158px;
+    background: linear-gradient(160deg, #1e293b, #0f172a);
+    border: 2px solid #475569;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .player-card:hover { transform: translateY(-4px); }
+  .player-card.tier-BRONZE { border-color: var(--accent-bronze); }
+  .player-card.tier-SILVER { border-color: var(--accent-silver); }
+  .player-card.tier-GOLD { border-color: var(--accent-gold); box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
+  .player-card.tier-PURPLE { border-color: var(--accent-purple); box-shadow: 0 0 14px rgba(168, 85, 247, 0.35); }
+  .player-card.tier-DIAMOND { border-color: var(--accent-diamond); box-shadow: 0 0 16px rgba(56, 189, 248, 0.45); }
+  .player-card.selected-swap { outline: 3px solid #22c55e; transform: scale(1.04); }
+
+  .card-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 13px; }
+  .ovr-badge { font-size: 18px; font-weight: 900; color: var(--accent-gold); }
+  .player-name { font-size: 14px; font-weight: 800; margin: 6px 0 2px; color: #fff; }
+  .player-meta { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+  .ps-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid currentColor;
+  }
+  .ps-BRONZE { color: #d97706; }
+  .ps-SILVER { color: #e2e8f0; }
+  .ps-GOLD { color: #fbbf24; }
+  .ps-PURPLE { color: #c084fc; }
+  .ps-DIAMOND { color: #38bdf8; }
+
+  .bench-grid, .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .section-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 16px;
+  }
+  .section-title { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: #fff; }
+
+  .match-layout { display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
+  @media (max-width: 960px) { .match-layout { grid-template-columns: 1fr; } }
+  #pitch3dCanvas {
+    width: 100%;
+    height: 520px;
+    background: #071324;
+    border-radius: 14px;
+    border: 2px solid #334155;
+    display: block;
+  }
+  .scoreboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0b162c;
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-weight: 800;
+  }
+  .score-num { font-size: 24px; color: #38bdf8; margin: 0 10px; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--bg-card);
+    border: 1px solid #3b82f6;
+    border-radius: 14px;
+    max-width: 520px;
+    width: 100%;
+    padding: 20px;
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+  .form-row { margin-bottom: 12px; }
+  .form-row label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #cbd5e1; }
+  .form-row input, .form-row select {
+    width: 100%;
+    background: #091326;
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1e3a8a;
+    color: #fff;
+    border: 1px solid #60a5fa;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+    z-index: 200;
+    opacity: 0;
+    transition: all 0.25s ease;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-box">
+    <div class="brand-title">⚽ تشكيل من الألف للياء — كرة الأساطير - Kora Al-Asateer</div>
+    <a class="yt-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">▶ قناة كرة الأساطير</a>
+  </div>
+
+  <div class="economy-bar">
+    <div class="pill">🪙 <span id="coinsDisplay">1,000,000,000</span></div>
+    <div class="pill">⚡ توكن: <span id="tokensDisplay">25</span></div>
+    <div class="pill">🏅 تعزيز الشارات: <span id="badgeBoostDisplay">+0</span></div>
+    <div class="profile-box">
+      <input type="text" id="profileNameInput" placeholder="اكتب اسمك لحفظ التشكيلة..." />
+      <button onclick="saveAndLoadProfile(true)">💾 حفظ / استرجاع</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-tab="squadTab" onclick="switchTab('squadTab', this)">📋 التشكيلة 2D</button>
+  <button data-tab="match3dTab" onclick="switchTab('match3dTab', this)">🏟️ المباراة 3D</button>
+  <button data-tab="marketTab" onclick="switchTab('marketTab', this)">🛒 السوق والباكجات</button>
+  <button data-tab="auctionTab" onclick="switchTab('auctionTab', this)">🔨 المزاد والمواجهة</button>
+  <button data-tab="badgesTab" onclick="switchTab('badgesTab', this)">🏆 الشارات والمديرون</button>
+  <button data-tab="dailyTab" onclick="switchTab('dailyTab', this)">🗓️ تحديث اليوم</button>
+</nav>
+
+<div class="container">
+  <!-- تبويب التشكيلة 2D -->
+  <section id="squadTab" class="tab-panel active">
+    <div class="toolbar">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button class="success" onclick="openCreatePlayerModal()">➕ إنشاء لاعب</button>
+        <button class="gold" onclick="autoBestXI()">⚡ أفضل تشكيلة تلقائياً</button>
+        <button class="secondary" onclick="evolveSelectedOrFirst()">📈 تطوير لاعب (+2 OVR)</button>
+        <select id="formationSelect" onchange="changeFormation(this.value)" style="background:#091326;color:#fff;border:1px solid var(--border);padding:8px 10px;border-radius:8px;font-weight:700;">
+          <option value="4-3-3">خطة 4-3-3</option>
+          <option value="4-4-2">خطة 4-4-2</option>
+          <option value="3-5-2">خطة 3-5-2</option>
+        </select>
+      </div>
+      <div class="pill">متوسط التشكيلة: <span id="teamOvrDisplay">88</span></div>
+    </div>
+
+    <div class="pitch-2d" id="pitch2d">
+      <div class="pitch-lines"></div>
+      <div class="pitch-center-circle"></div>
+    </div>
+
+    <div class="section-box">
+      <div class="section-title">🪑 دكة البدلاء (اضغط على لاعب في الملعب ثم لاعب في الدكة للتبديل)</div>
+      <div class="bench-grid" id="benchGrid"></div>
+    </div>
+  </section>
+
+  <!-- تبويب المباراة 3D -->
+  <section id="match3dTab" class="tab-panel">
+    <div class="scoreboard">
+      <div>فريقك (<span id="homeLabel">كرة الأساطير</span>) <span class="score-num" id="homeScore">0</span></div>
+      <div id="matchClock" class="pill">00:00</div>
+      <div><span class="score-num" id="awayScore">0</span> الخصم (<span id="awayLabel">أبطال أوروبا</span>)</div>
+    </div>
+
+    <div class="match-layout">
+      <div>
+        <canvas id="pitch3dCanvas" width="900" height="520"></canvas>
+        <div class="toolbar" style="margin-top:10px;">
+          <button class="success" onclick="start3DMatch()">▶ بدء / إعادة المباراة 3D</button>
+          <button class="gold" onclick="triggerR2NinetyShot()">🎯 تسديدة R2 في التسعين (90°)</button>
+          <button class="secondary" onclick="toggleCameraMode()">📷 تبديل الكاميرا (شخص ثالث / علوي)</button>
+        </div>
+      </div>
+
+      <div class="section-box" style="margin-top:0;">
+        <div class="section-title">🎮 لوحة تحكم المباراة 3D</div>
+        <p style="font-size:13px; color:var(--text-muted); line-height:1.7; margin-bottom:12px;">
+          • الملعب الموسّع: <strong>120 × 76</strong> مع منطقتي جزاء ومرميين بشباك كبيرة <strong>14.4 × 4.8</strong>.<br/>
+          • كاميرا منظور الشخص الثالث تتابع اللاعب الحامل للكرة وتُظهر البلاي ستايل فوق رأسه.<br/>
+          • أصحاب بلاي ستايل <strong>R2 الذهبي / القناص</strong> يوجهون الكرة بقوس دقيق إلى <strong>زاوية التسعين</strong>.
+        </p>
+        <div id="matchFeed" style="font-size:12px; color:#bae6fd; background:#091326; padding:10px; border-radius:8px; min-height:150px;">
+          جاهز لانطلاق المباراة... اضغط «بدء / إعادة المباراة 3D».
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- تبويب السوق والباكجات -->
+  <section id="marketTab" class="tab-panel">
+    <div class="section-box" style="margin-top:0;">
+      <div class="section-title">📦 الباكجات المتاحة</div>
+      <div class="cards-grid" id="packsGrid"></div>
+    </div>
+    <div class="section-box">
+      <div class="section-title">🏪 سوق اللاعبين والبلاي ستايلات</div>
+      <div class="cards-grid" id="marketGrid"></div>
+    </div>
+  </section>
+
+  <!-- تبويب المزاد والمواجهة -->
+  <section id="auctionTab" class="tab-panel">
+    <div class="section-box" style="margin-top:0;">
+      <div class="section-title">🔨 مزاد التشكيلات الكاملة</div>
+      <div class="cards-grid" id="auctionGrid"></div>
+    </div>
+    <div class="section-box">
+      <div class="section-title">⚔️ مواجهة فورية مع تشكيلات المنافسين</div>
+      <div class="cards-grid" id="rivalsGrid"></div>
+    </div>
+  </section>
+
+  <!-- تبويب الشارات والمديرون -->
+  <section id="badgesTab" class="tab-panel">
+    <div class="section-box" style="margin-top:0;">
+      <div class="section-title">🏆 شارات الإنجاز وتعزيز الأوفر (+2 / +6 / +12)</div>
+      <div class="cards-grid" id="badgesGrid"></div>
+    </div>
+    <div class="section-box">
+      <div class="section-title">👔 كتالوج المديرين الفنيين</div>
+      <div class="cards-grid" id="managersGrid"></div>
+    </div>
+  </section>
+
+  <!-- تبويب تحديث اليوم -->
+  <section id="dailyTab" class="tab-panel">
+    <div class="section-box" style="margin-top:0;">
+      <div class="section-title">🗓️ تحديث اليوم والأحداث المباشرة (<span id="dailyStampLabel"></span>)</div>
+      <div id="dailyEventsList" class="cards-grid"></div>
+      <div style="margin-top:14px;">
+        <button class="gold" onclick="claimDailyReward()">🎁 استلام مكافأة تحديث اليوم (+50,000,000 كوينز)</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- نافذة إنشاء لاعب -->
+<div class="modal-backdrop" id="createPlayerModal">
+  <div class="modal-card">
+    <div class="section-title">➕ استوديو إنشاء لاعب جديد</div>
+    <div class="form-row">
+      <label>اسم اللاعب</label>
+      <input type="text" id="newPlayerName" placeholder="مثال: كريم الأسطورة" />
+    </div>
+    <div class="form-row">
+      <label>المركز</label>
+      <select id="newPlayerPos">
+        <option value="ST">مهاجم (ST)</option>
+        <option value="LW">جناح أيسر (LW)</option>
+        <option value="RW">جناح أيمن (RW)</option>
+        <option value="CM">وسط ملعب (CM)</option>
+        <option value="CB">قلب دفاع (CB)</option>
+        <option value="GK">حارس مرمى (GK)</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>فئة اللاعب (تحدد ألوان البلاي ستايل)</label>
+      <select id="newPlayerTier" onchange="syncPlayStyleChoices()">
+        <option value="BRONZE">برونزي (BRONZE)</option>
+        <option value="SILVER">فضي (SILVER)</option>
+        <option value="GOLD" selected>ذهبي (GOLD)</option>
+        <option value="PURPLE">بنفسجي (PURPLE)</option>
+        <option value="DIAMOND">ألماسي (DIAMOND)</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>البلاي ستايل (بأشكال فيفا)</label>
+      <select id="newPlayerPlayStyle"></select>
+    </div>
+    <div class="form-row">
+      <label>التقييم العام (OVR)</label>
+      <input type="number" id="newPlayerOvr" value="92" min="60" max="115" />
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button class="secondary" onclick="closeCreatePlayerModal()">إلغاء</button>
+      <button class="success" onclick="createCustomPlayer()">إضافة إلى التشكيلة</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة مواصفات اللاعب -->
+<div class="modal-backdrop" id="specsModal">
+  <div class="modal-card" id="specsModalContent"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const PLAYSTYLES = [
+  { id: "r2_ninety", name: "R2 التسعين (Finesse+)", shape: "ninety", desc: "كرة مقوسة مباشرة إلى زاوية التسعين" },
+  { id: "power_shot", name: "تسديدة صاروخية", shape: "diamond", desc: "تسديدات قوية بسرعة عالية" },
+  { id: "quick_step", name: "انطلاقة خاطفة", shape: "chevron", desc: "تسارع فوري بالكرة وبدون كرة" },
+  { id: "anticipate", name: "توقع وقطع الكرة", shape: "shield", desc: "افتكاك نظيف وتمركز دفاعي" },
+  { id: "incisive_pass", name: "تمريرة قاتلة", shape: "star", desc: "تمريرات بينية عالية الدقة" },
+  { id: "trickster", name: "مهارات استعراضية", shape: "hexagon", desc: "مراوغات ولمسات فنية متقدمة" }
+];
+
+function allowedTiersForPlayerTier(playerTier) {
+  if (playerTier === "BRONZE") return ["BRONZE"];
+  if (playerTier === "SILVER") return ["BRONZE", "SILVER"];
+  return ["GOLD", "PURPLE", "DIAMOND"];
+}
+
+function renderPlayStyleIconSVG(shape, psTier) {
+  const colorMap = {
+    BRONZE: "#d97706",
+    SILVER: "#e2e8f0",
+    GOLD: "#fbbf24",
+    PURPLE: "#c084fc",
+    DIAMOND: "#38bdf8"
+  };
+  const stroke = colorMap[psTier] || "#fbbf24";
+  if (shape === "ninety") {
+    return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+      <path d="M4 20V5H19" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M6 18C10 10 15 7 19 6" stroke="${stroke}" stroke-width="2" stroke-dasharray="2 2"/>
+      <circle cx="19" cy="6" r="3.3" fill="${stroke}"/>
+    </svg>`;
+  }
+  if (shape === "shield") {
+    return `<svg width="15" height="15" viewBox="0 0 24 24" fill="${stroke}"><path d="M12 2L4 5v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V5l-8-3z"/></svg>`;
+  }
+  if (shape === "star") {
+    return `<svg width="15" height="15" viewBox="0 0 24 24" fill="${stroke}"><path d="M12 2l2.9 6.2L22 9.2l-5 4.8 1.2 7L12 17.5 5.8 21l1.2-7-5-4.8 7.1-1L12 2z"/></svg>`;
+  }
+  if (shape === "hexagon") {
+    return `<svg width="15" height="15" viewBox="0 0 24 24" fill="${stroke}"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/></svg>`;
+  }
+  return `<svg width="15" height="15" viewBox="0 0 24 24" fill="${stroke}"><polygon points="12,2 22,12 12,22 2,12"/></svg>`;
+}
+
+const FORMATIONS = {
+  "4-3-3": [["LW", "ST", "RW"], ["CM", "CM", "CM"], ["CB", "CB", "CB", "CB"], ["GK"]],
+  "4-4-2": [["ST", "ST"], ["LW", "CM", "CM", "RW"], ["CB", "CB", "CB", "CB"], ["GK"]],
+  "3-5-2": [["ST", "ST"], ["LW", "CM", "CM", "CM", "RW"], ["CB", "CB", "CB"], ["GK"]]
+};
+
+const INITIAL_XI = [
+  { id: "p1", name: "كريم بنزيما 26", pos: "ST", ovr: 94, tier: "GOLD", psId: "r2_ninety", psTier: "GOLD", club: "كرة الأساطير" },
+  { id: "p2", name: "فينيسيوس جونيور", pos: "LW", ovr: 95, tier: "DIAMOND", psId: "quick_step", psTier: "DIAMOND", club: "كرة الأساطير" },
+  { id: "p3", name: "محمد صلاح", pos: "RW", ovr: 95, tier: "PURPLE", psId: "r2_ninety", psTier: "PURPLE", club: "كرة الأساطير" },
+  { id: "p4", name: "جود بيلينجهام", pos: "CM", ovr: 94, tier: "GOLD", psId: "incisive_pass", psTier: "GOLD", club: "كرة الأساطير" },
+  { id: "p5", name: "رودري هيرنانديز", pos: "CM", ovr: 94, tier: "GOLD", psId: "power_shot", psTier: "GOLD", club: "كرة الأساطير" },
+  { id: "p6", name: "بيدري غونزاليس", pos: "CM", ovr: 91, tier: "GOLD", psId: "trickster", psTier: "GOLD", club: "كرة الأساطير" },
+  { id: "p7", name: "أشرف حكيمي", pos: "CB", ovr: 90, tier: "GOLD", psId: "quick_step", psTier: "GOLD", club: "كرة الأساطير" },
+  { id: "p8", name: "فيرجيل فان دايك", pos: "CB", ovr: 92, tier: "PURPLE", psId: "anticipate", psTier: "PURPLE", club: "كرة الأساطير" },
+  { id: "p9", name: "ويليام ساليبا", pos: "CB", ovr: 90, tier: "GOLD", psId: "anticipate", psTier: "GOLD", club: "كرة الأساطير" },
+  { id: "p10", name: "ثيو هيرنانديز", pos: "CB", ovr: 89, tier: "GOLD", psId: "quick_step", psTier: "GOLD", club: "كرة الأساطير" },
+  { id: "p11", name: "أليسون بيكر", pos: "GK", ovr: 91, tier: "GOLD", psId: "anticipate", psTier: "GOLD", club: "كرة الأساطير" }
+];
+
+const INITIAL_BENCH = [
+  { id: "b1", name: "إرلينغ هالاند", pos: "ST", ovr: 94, tier: "GOLD", psId: "power_shot", psTier: "GOLD", club: "كرة الأساطير" },
+  { id: "b2", name: "عمر مرموش", pos: "LW", ovr: 89, tier: "GOLD", psId: "r2_ninety", psTier: "GOLD", club: "كرة الأساطير" },
+  { id: "b3", name: "إمام عاشور", pos: "CM", ovr: 86, tier: "GOLD", psId: "power_shot", psTier: "GOLD", club: "كرة الأساطير" },
+  { id: "b4", name: "حسام عبد المجيد", pos: "CB", ovr: 76, tier: "SILVER", psId: "anticipate", psTier: "SILVER", club: "كرة الأساطير" },
+  { id: "b5", name: "طارق حامد", pos: "CM", ovr: 74, tier: "SILVER", psId: "anticipate", psTier: "BRONZE", club: "كرة الأساطير" },
+  { id: "b6", name: "ناشئ الأكاديمية", pos: "ST", ovr: 64, tier: "BRONZE", psId: "quick_step", psTier: "BRONZE", club: "كرة الأساطير" }
+];
+
+const MARKET_PLAYERS = [
+  { id: "m1", name: "كيليان مبابي", pos: "ST", ovr: 96, tier: "DIAMOND", psId: "quick_step", psTier: "DIAMOND", price: 120000000 },
+  { id: "m2", name: "لامين يامال", pos: "RW", ovr: 93, tier: "PURPLE", psId: "r2_ninety", psTier: "PURPLE", price: 95000000 },
+  { id: "m3", name: "كيفن دي بروين", pos: "CM", ovr: 94, tier: "GOLD", psId: "incisive_pass", psTier: "GOLD", price: 85000000 },
+  { id: "m4", name: "موهبة فضية سريعة", pos: "LW", ovr: 77, tier: "SILVER", psId: "r2_ninety", psTier: "SILVER", price: 15000000 },
+  { id: "m5", name: "لاعب برونزي واعد", pos: "CM", ovr: 65, tier: "BRONZE", psId: "incisive_pass", psTier: "BRONZE", price: 5000000 }
+];
+
+const PACKS = [
+  { id: "pack_diamond", name: "باكج الأساطير الألماسي", tier: "DIAMOND", psTier: "DIAMOND", price: 75000000 },
+  { id: "pack_gold", name: "باكج نجوم الموسم الذهبي", tier: "GOLD", psTier: "GOLD", price: 35000000 },
+  { id: "pack_silver", name: "باكج المواهب الفضي", tier: "SILVER", psTier: "SILVER", price: 10000000 }
+];
+
+const AUCTION_ITEMS = [
+  { id: "auc1", title: "تشكيلة ملوك أوروبا (OVR 95)", ovr: 95, bid: 250000000 },
+  { id: "auc2", title: "تشكيلة الأساطير الذهبية (OVR 93)", ovr: 93, bid: 180000000 }
+];
+
+const RIVALS = [
+  { id: "riv1", name: "نادي القمة 2026", ovr: 92, reward: 60000000 },
+  { id: "riv2", name: "أساطير العالم", ovr: 96, reward: 110000000 }
+];
+
+const BADGES = [
+  { id: "bdg1", name: "ملك التسعين R2", milestone: "سجل 10 أهداف مقوسة", boost: 6, unlocked: true },
+  { id: "bdg2", name: "إمبراطور التشكيلة", milestone: "اجمع 15 لاعباً في النادي", boost: 6, unlocked: true }
+];
+
+const MANAGERS = [
+  { id: "mgr1", name: "بيب غوارديولا", tactic: "استحواذ وضغط عالٍ", bonus: "+3 وسط وهجوم", price: 50000000 },
+  { id: "mgr2", name: "كارلو أنشيلوتي", tactic: "تحولات سريعة وحسم", bonus: "+3 هجوم ودفاع", price: 50000000 }
+];
+
+const DAILY_EVENTS = [
+  { title: "تحدي التسعين R2 اليومي", detail: "سجل في زاوية الـ 90° واحصل على مضاعف نقاط الخبرة." },
+  { title: "دوري الأساطير 2026/2027", detail: "مواجهات مباشرة ضد تشكيلات المنافسين بجوائز كوينز ضخمة." },
+  { title: "تحديث البلاي ستايلات", detail: "تفعيل أشكال فيفا المتنوعة للبرونزي والفضي والذهبي والبنفسجي والألماسي." }
+];
+
+let state = {
+  profileName: "كامل - كرة الأساطير",
+  coins: 1000000000,
+  tokens: 25,
+  formation: "4-3-3",
+  xi: JSON.parse(JSON.stringify(INITIAL_XI)),
+  bench: JSON.parse(JSON.stringify(INITIAL_BENCH)),
+  selectedSlot: null,
+  selectedPlayerId: "p1",
+  ownedManagers: ["mgr1"]
+};
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function getBadgeBoost() {
+  return BADGES.filter(b => b.unlocked).reduce((acc, b) => acc + b.boost, 0);
+}
+
+function getPlayerStyleObj(psId) {
+  return PLAYSTYLES.find(p => p.id === psId) || PLAYSTYLES[0];
+}
+
+function saveAndLoadProfile(showMsg = false) {
+  const input = document.getElementById("profileNameInput");
+  const name = (input.value || state.profileName || "لاعب_الأساطير").trim();
+  state.profileName = name;
+  input.value = name;
+  const key = "kora_alasateer_profile_" + encodeURIComponent(name);
+  const existing = localStorage.getItem(key);
+  if (showMsg && existing && !window._justSaved) {
+    try {
+      const parsed = JSON.parse(existing);
+      state = { ...state, ...parsed, profileName: name };
+      renderAll();
+      showToast("تم استرجاع تشكيلة وإنجازات: " + name);
+      return;
+    } catch (e) {}
+  }
+  window._justSaved = false;
+  localStorage.setItem(key, JSON.stringify({
+    profileName: state.profileName,
+    coins: state.coins,
+    tokens: state.tokens,
+    formation: state.formation,
+    xi: state.xi,
+    bench: state.bench,
+    ownedManagers: state.ownedManagers
+  }));
+  localStorage.setItem("kora_alasateer_last_profile", name);
+  if (showMsg) showToast("تم حفظ تشكيلة وإنجازات: " + name);
+}
+
+function restoreLastProfileOnStart() {
+  const lastName = localStorage.getItem("kora_alasateer_last_profile");
+  const input = document.getElementById("profileNameInput");
+  if (lastName) {
+    input.value = lastName;
+    const raw = localStorage.getItem("kora_alasateer_profile_" + encodeURIComponent(lastName));
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        state = { ...state, ...parsed, profileName: lastName };
+      } catch (e) {}
+    }
+  } else {
+    input.value = state.profileName;
+  }
+}
+
+function switchTab(tabId, btnEl) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+  if (btnEl) btnEl.classList.add("active");
+  if (tabId === "match3dTab") start3DMatch();
+}
+
+function renderPlayerCard(player, locationType, index) {
+  const ps = getPlayerStyleObj(player.psId);
+  const isSelected = state.selectedSlot && state.selectedSlot.type === locationType && state.selectedSlot.index === index;
+  const effectiveOvr = player.ovr + getBadgeBoost();
+  return `
+    <div class="player-card tier-${player.tier} ${isSelected ? "selected-swap" : ""}" onclick="onPlayerCardClick('${locationType}', ${index})">
+      <div class="card-top">
+        <span>${player.pos}</span>
+        <span class="ovr-badge">${effectiveOvr}</span>
+      </div>
+      <div class="player-name">${player.name}</div>
+      <div class="player-meta">${player.tier} • ${player.club || "نادي الأساطير"}</div>
+      <div class="ps-badge ps-${player.psTier}" title="${ps.desc}">
+        ${renderPlayStyleIconSVG(ps.shape, player.psTier)}
+        <span>${ps.name}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderSquadTab() {
+  const pitch = document.getElementById("pitch2d");
+  pitch.querySelectorAll(".pitch-row").forEach(r => r.remove());
+  const rows = FORMATIONS[state.formation] || FORMATIONS["4-3-3"];
+  let xiIdx = 0;
+  rows.forEach(rowPositions => {
+    const rowDiv = document.createElement("div");
+    rowDiv.className = "pitch-row";
+    rowPositions.forEach(() => {
+      if (xiIdx < state.xi.length) {
+        rowDiv.innerHTML += renderPlayerCard(state.xi[xiIdx], "xi", xiIdx);
+        xiIdx++;
+      }
+    });
+    pitch.appendChild(rowDiv);
+  });
+
+  const benchGrid = document.getElementById("benchGrid");
+  benchGrid.innerHTML = state.bench.map((p, i) => renderPlayerCard(p, "bench", i)).join("");
+
+  const avg = Math.round(state.xi.reduce((s, p) => s + p.ovr + getBadgeBoost(), 0) / Math.max(1, state.xi.length));
+  document.getElementById("teamOvrDisplay").textContent = avg;
+}
+
+function onPlayerCardClick(type, index) {
+  const clickedPlayer = type === "xi" ? state.xi[index] : state.bench[index];
+  if (clickedPlayer) state.selectedPlayerId = clickedPlayer.id;
+
+  if (!state.selectedSlot) {
+    state.selectedSlot = { type, index };
+    renderSquadTab();
+    return;
+  }
+  const prev = state.selectedSlot;
+  if (prev.type === type && prev.index === index) {
+    state.selectedSlot = null;
+    renderSquadTab();
+    return;
+  }
+  const listA = prev.type === "xi" ? state.xi : state.bench;
+  const listB = type === "xi" ? state.xi : state.bench;
+  const temp = listA[prev.index];
+  listA[prev.index] = listB[index];
+  listB[index] = temp;
+  state.selectedSlot = null;
+  saveAndLoadProfile(false);
+  renderSquadTab();
+  showToast("تم تبديل اللاعبين بنجاح");
+}
+
+function changeFormation(val) {
+  state.formation = val;
+  saveAndLoadProfile(false);
+  renderSquadTab();
+  showToast("تم تغيير الخطة إلى " + val);
+}
+
+function autoBestXI() {
+  const combined = [...state.xi, ...state.bench].sort((a, b) => b.ovr - a.ovr);
+  state.xi = combined.slice(0, 11);
+  state.bench = combined.slice(11);
+  saveAndLoadProfile(false);
+  renderSquadTab();
+  showToast("تم ترتيب أفضل 11 لاعباً في التشكيلة الأساسية");
+}
+
+function evolveSelectedOrFirst() {
+  const target = state.xi.find(p => p.id === state.selectedPlayerId) || state.bench.find(p => p.id === state.selectedPlayerId) || state.xi[0];
+  if (!target) return;
+  if (state.coins < 5000000) {
+    showToast("تحتاج إلى 5,000,000 كوينز للتطوير");
+    return;
+  }
+  state.coins -= 5000000;
+  target.ovr += 2;
+  saveAndLoadProfile(false);
+  renderAll();
+  showToast("تم تطوير " + target.name + " (+2 OVR)");
+}
+
+function openCreatePlayerModal() {
+  syncPlayStyleChoices();
+  document.getElementById("createPlayerModal").classList.add("open");
+}
+
+function closeCreatePlayerModal() {
+  document.getElementById("createPlayerModal").classList.remove("open");
+}
+
+function syncPlayStyleChoices() {
+  const tier = document.getElementById("newPlayerTier").value;
+  const allowed = allowedTiersForPlayerTier(tier);
+  const psSelect = document.getElementById("newPlayerPlayStyle");
+  let html = "";
+  PLAYSTYLES.forEach(ps => {
+    allowed.forEach(psTier => {
+      html += `<option value="${ps.id}|${psTier}">${ps.name} — [${psTier}]</option>`;
+    });
+  });
+  psSelect.innerHTML = html;
+}
+
+function createCustomPlayer() {
+  const name = (document.getElementById("newPlayerName").value || "لاعب الأساطير").trim();
+  const pos = document.getElementById("newPlayerPos").value;
+  const tier = document.getElementById("newPlayerTier").value;
+  const [psId, psTier] = document.getElementById("newPlayerPlayStyle").value.split("|");
+  const ovr = Math.max(60, Math.min(115, parseInt(document.getElementById("newPlayerOvr").value, 10) || 90));
+
+  const newPlayer = {
+    id: "custom_" + Date.now(),
+    name,
+    pos,
+    ovr,
+    tier,
+    psId,
+    psTier,
+    club: state.profileName
+  };
+  state.bench.unshift(newPlayer);
+  state.selectedPlayerId = newPlayer.id;
+  closeCreatePlayerModal();
+  saveAndLoadProfile(false);
+  renderAll();
+  showToast("تم إنشاء اللاعب " + name + " وإضافته إلى الدكة");
+}
+
+function renderMarketAndPacks() {
+  document.getElementById("packsGrid").innerHTML = PACKS.map(pk => `
+    <div class="player-card tier-${pk.tier}" style="width:100%;">
+      <div class="player-name">${pk.name}</div>
+      <div class="player-meta">السعر: ${pk.price.toLocaleString()} كوينز</div>
+      <button class="gold" onclick="buyPack('${pk.id}')">فتح الباكج</button>
+    </div>
+  `).join("");
+
+  document.getElementById("marketGrid").innerHTML = MARKET_PLAYERS.map(mp => {
+    const ps = getPlayerStyleObj(mp.psId);
+    return `
+      <div class="player-card tier-${mp.tier}" style="width:100%;">
+        <div class="card-top"><span>${mp.pos}</span><span class="ovr-badge">${mp.ovr}</span></div>
+        <div class="player-name">${mp.name}</div>
+        <div class="ps-badge ps-${mp.psTier}" style="margin:6px auto;">${renderPlayStyleIconSVG(ps.shape, mp.psTier)}<span>${ps.name}</span></div>
+        <div class="player-meta">${mp.price.toLocaleString()} كوينز</div>
+        <button onclick="buyMarketPlayer('${mp.id}')">شراء اللاعب</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function buyPack(packId) {
+  const pk = PACKS.find(p => p.id === packId);
+  if (!pk || state.coins < pk.price) {
+    showToast("رصيد الكوينز غير كافٍ");
+    return;
+  }
+  state.coins -= pk.price;
+  const ps = PLAYSTYLES[Math.floor(Math.random() * PLAYSTYLES.length)];
+  const allowed = allowedTiersForPlayerTier(pk.tier);
+  const psTier = allowed[Math.floor(Math.random() * allowed.length)];
+  const player = {
+    id: "pack_" + Date.now(),
+    name: "نجم " + pk.name.split(" ")[1],
+    pos: ["ST", "LW", "RW", "CM", "CB"][Math.floor(Math.random() * 5)],
+    ovr: pk.tier === "DIAMOND" ? 95 : pk.tier === "GOLD" ? 90 : 76,
+    tier: pk.tier,
+    psId: ps.id,
+    psTier,
+    club: state.profileName
+  };
+  state.bench.unshift(player);
+  saveAndLoadProfile(false);
+  renderAll();
+  showToast("حصلت على: " + player.name + " (" + ps.name + ")");
+}
+
+function buyMarketPlayer(id) {
+  const mp = MARKET_PLAYERS.find(m => m.id === id);
+  if (!mp || state.coins < mp.price) {
+    showToast("رصيد الكوينز غير كافٍ");
+    return;
+  }
+  state.coins -= mp.price;
+  state.bench.unshift({ ...mp, id: "bought_" + Date.now(), club: state.profileName });
+  saveAndLoadProfile(false);
+  renderAll();
+  showToast("تم التعاقد مع " + mp.name);
+}
+
+function renderAuctionAndRivals() {
+  document.getElementById("auctionGrid").innerHTML = AUCTION_ITEMS.map(a => `
+    <div class="player-card tier-GOLD" style="width:100%;">
+      <div class="player-name">${a.title}</div>
+      <div class="player-meta">أعلى مزايدة: ${a.bid.toLocaleString()}</div>
+      <button class="gold" onclick="placeBid('${a.id}')">مزايدة (+10M)</button>
+    </div>
+  `).join("");
+
+  document.getElementById("rivalsGrid").innerHTML = RIVALS.map(r => `
+    <div class="player-card tier-PURPLE" style="width:100%;">
+      <div class="player-name">${r.name}</div>
+      <div class="player-meta">قوة الخصم: ${r.ovr} | الجائزة: ${r.reward.toLocaleString()}</div>
+      <button class="success" onclick="playRivalMatch('${r.id}')">مواجهة الآن</button>
+    </div>
+  `).join("");
+}
+
+function placeBid(id) {
+  const item = AUCTION_ITEMS.find(x => x.id === id);
+  if (!item || state.coins < 10000000) return;
+  state.coins -= 10000000;
+  item.bid += 10000000;
+  saveAndLoadProfile(false);
+  renderAll();
+  showToast("تمت المزايدة على " + item.title);
+}
+
+function playRivalMatch(id) {
+  const r = RIVALS.find(x => x.id === id);
+  if (!r) return;
+  state.coins += r.reward;
+  saveAndLoadProfile(false);
+  renderAll();
+  showToast("فوز رائع أمام " + r.name + "! ربحت " + r.reward.toLocaleString() + " كوينز");
+}
+
+function renderBadgesAndManagers() {
+  document.getElementById("badgesGrid").innerHTML = BADGES.map(b => `
+    <div class="player-card tier-DIAMOND" style="width:100%;">
+      <div class="player-name">${b.name} (+${b.boost} OVR)</div>
+      <div class="player-meta">${b.milestone}</div>
+      <div class="pill">مفعّلة</div>
+    </div>
+  `).join("");
+
+  document.getElementById("managersGrid").innerHTML = MANAGERS.map(m => {
+    const owned = state.ownedManagers.includes(m.id);
+    return `
+      <div class="player-card tier-GOLD" style="width:100%;">
+        <div class="player-name">${m.name}</div>
+        <div class="player-meta">${m.tactic} • ${m.bonus}</div>
+        <button onclick="buyManager('${m.id}')">${owned ? "مملوك" : "تعاقد (" + m.price.toLocaleString() + ")"}</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function buyManager(id) {
+  const m = MANAGERS.find(x => x.id === id);
+  if (!m || state.ownedManagers.includes(id)) return;
+  if (state.coins < m.price) {
+    showToast("رصيد الكوينز غير كافٍ");
+    return;
+  }
+  state.coins -= m.price;
+  state.ownedManagers.push(id);
+  saveAndLoadProfile(false);
+  renderAll();
+  showToast("تم التعاقد مع المدرب " + m.name);
+}
+
+function renderDailyTab() {
+  const today = new Date().toISOString().slice(0, 10);
+  document.getElementById("dailyStampLabel").textContent = today;
+  document.getElementById("dailyEventsList").innerHTML = DAILY_EVENTS.map(ev => `
+    <div class="player-card tier-PURPLE" style="width:100%; text-align:right;">
+      <div class="player-name">${ev.title}</div>
+      <div class="player-meta">${ev.detail}</div>
+    </div>
+  `).join("");
+}
+
+function claimDailyReward() {
+  state.coins += 50000000;
+  saveAndLoadProfile(false);
+  renderAll();
+  showToast("تم استلام مكافأة تحديث اليوم: +50,000,000 كوينز");
+}
+
+/* محرك المباراة 3D بمقياس ملعب موسّع 120x76 ومرميين 14.4x4.8 */
+let match3dState = {
+  running: false,
+  thirdPerson: true,
+  homeGoals: 0,
+  awayGoals: 0,
+  seconds: 0,
+  ball: { x: 0, y: 0, z: 0, vx: 0.45, vy: 0, vz: 0.22, curvedNinety: false },
+  homePlayers: [],
+  awayPlayers: []
+};
+
+function init3DTeams() {
+  match3dState.homePlayers = state.xi.slice(0, 11).map((p, idx) => ({
+    name: p.name,
+    ps: getPlayerStyleObj(p.psId),
+    psTier: p.psTier,
+    x: -45 + (idx % 4) * 18,
+    z: -28 + ((idx * 13) % 56)
+  }));
+  match3dState.awayPlayers = Array.from({ length: 11 }, (_, idx) => ({
+    name: "خصم " + (idx + 1),
+    x: 45 - (idx % 4) * 18,
+    z: -26 + ((idx * 14) % 52)
+  }));
+}
+
+function start3DMatch() {
+  init3DTeams();
+  match3dState.running = true;
+  match3dState.ball = { x: 0, y: 0.4, z: 0, vx: 0.65, vy: 0.1, vz: 0.3, curvedNinety: false };
+  appendMatchLog("انطلقت المباراة 3D على ملعب 120×76 بشباك 14.4×4.8!");
+}
+
+function triggerR2NinetyShot() {
+  match3dState.ball.curvedNinety = true;
+  match3dState.ball.x = 58;
+  match3dState.ball.z = -6.4;
+  match3dState.ball.y = 4.2;
+  match3dState.homeGoals += 1;
+  document.getElementById("homeScore").textContent = match3dState.homeGoals;
+  appendMatchLog("🎯 تسديدة R2 مقوسة سكنت زاوية التسعين (90°) مباشرة في الشباك!");
+  showToast("هدف عالمي في زاوية التسعين R2!");
+}
+
+function toggleCameraMode() {
+  match3dState.thirdPerson = !match3dState.thirdPerson;
+  showToast(match3dState.thirdPerson ? "كاميرا منظور الشخص الثالث مفعّلة" : "كاميرا الملعب العلوية مفعّلة");
+}
+
+function appendMatchLog(text) {
+  const box = document.getElementById("matchFeed");
+  box.innerHTML = `<div>• ${text}</div>` + box.innerHTML;
+}
+
+function project3D(x, y, z, w, h) {
+  const camX = match3dState.thirdPerson ? match3dState.ball.x * 0.65 - 24 : 0;
+  const camY = match3dState.thirdPerson ? 26 : 68;
+  const camZ = match3dState.thirdPerson ? match3dState.ball.z * 0.55 + 52 : 72;
+  const dx = x - camX;
+  const dy = y - camY;
+  const dz = z - camZ;
+  const depth = Math.max(14, 95 + dz * 0.55);
+  const scale = 520 / depth;
+  return {
+    px: w * 0.5 + (dx + dz * 0.25) * scale * 0.62,
+    py: h * 0.55 - (y * 1.4 - dz * 0.42) * scale * 0.55,
+    r: Math.max(3, scale * 0.65)
+  };
+}
+
+function step3DLoop() {
+  const canvas = document.getElementById("pitch3dCanvas");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, "#091a33");
+    grad.addColorStop(0.45, "#14532d");
+    grad.addColorStop(1, "#166534");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    const corners = [
+      project3D(-60, 0, -38, w, h),
+      project3D(60, 0, -38, w, h),
+      project3D(60, 0, 38, w, h),
+      project3D(-60, 0, 38, w, h)
+    ];
+    ctx.strokeStyle = "rgba(255,255,255,0.75)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(corners[0].px, corners[0].py);
+    corners.slice(1).forEach(c => ctx.lineTo(c.px, c.py));
+    ctx.closePath();
+    ctx.stroke();
+
+    [-60, 60].forEach(gx => {
+      const gTopL = project3D(gx, 4.8, -7.2, w, h);
+      const gTopR = project3D(gx, 4.8, 7.2, w, h);
+      const gBotR = project3D(gx, 0, 7.2, w, h);
+      const gBotL = project3D(gx, 0, -7.2, w, h);
+      ctx.strokeStyle = "#f8fafc";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(
+        Math.min(gTopL.px, gBotR.px),
+        Math.min(gTopL.py, gBotR.py),
+        Math.max(16, Math.abs(gTopR.px - gTopL.px) + 12),
+        Math.max(24, Math.abs(gBotL.py - gTopL.py))
+      );
+    });
+
+    match3dState.homePlayers.forEach((hp, i) => {
+      if (match3dState.running) {
+        hp.x += Math.sin(Date.now() * 0.002 + i) * 0.16;
+        hp.z += Math.cos(Date.now() * 0.002 + i) * 0.14;
+      }
+      const pt = project3D(hp.x, 1.5, hp.z, w, h);
+      ctx.fillStyle = "#2563eb";
+      ctx.beginPath();
+      ctx.arc(pt.px, pt.py, Math.max(5, pt.r * 0.7), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#fde047";
+      ctx.font = "bold 10px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(hp.ps.name.split(" ")[0], pt.px, pt.py - 8);
+    });
+
+    match3dState.awayPlayers.forEach((ap, i) => {
+      if (match3dState.running) {
+        ap.x += Math.cos(Date.now() * 0.0018 + i) * 0.14;
+        ap.z += Math.sin(Date.now() * 0.0018 + i) * 0.14;
+      }
+      const pt = project3D(ap.x, 1.5, ap.z, w, h);
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.arc(pt.px, pt.py, Math.max(5, pt.r * 0.7), 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (match3dState.running) {
+      match3dState.ball.x += match3dState.ball.vx;
+      match3dState.ball.z += match3dState.ball.vz;
+      if (Math.abs(match3dState.ball.x) > 56) match3dState.ball.vx *= -1;
+      if (Math.abs(match3dState.ball.z) > 35) match3dState.ball.vz *= -1;
+      match3dState.seconds += 0.03;
+      const mins = String(Math.floor(match3dState.seconds / 60)).padStart(2, "0");
+      const secs = String(Math.floor(match3dState.seconds % 60)).padStart(2, "0");
+      document.getElementById("matchClock").textContent = `${mins}:${secs}`;
+    }
+
+    const bPt = project3D(match3dState.ball.x, match3dState.ball.y, match3dState.ball.z, w, h);
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(bPt.px, bPt.py, Math.max(4, bPt.r * 0.55), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  requestAnimationFrame(step3DLoop);
+}
+
+function renderAll() {
+  document.getElementById("coinsDisplay").textContent = state.coins.toLocaleString();
+  document.getElementById("tokensDisplay").textContent = state.tokens;
+  document.getElementById("badgeBoostDisplay").textContent = "+" + getBadgeBoost();
+  document.getElementById("homeLabel").textContent = state.profileName;
+  renderSquadTab();
+  renderMarketAndPacks();
+  renderAuctionAndRivals();
+  renderBadgesAndManagers();
+  renderDailyTab();
+}
+
+restoreLastProfileOnStart();
+renderAll();
+init3DTeams();
+step3DLoop();
+</script>
+</body>
+</html>
